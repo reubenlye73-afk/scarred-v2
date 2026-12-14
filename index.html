@@ -1,6 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Scarred</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCARRED — Create your account</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="signup">
+    <div class="logo" aria-label="Scarred">SCARRED</div>
+
+    <section class="card">
+      <h1>Create your account</h1>
+
+      <button class="google-button" type="button">
+        <span class="google-mark" aria-hidden="true">G</span>
+        Continue with Google
+      </button>
+
+      <div class="divider">or sign up with email</div>
+
+      <form>
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+
+        <label for="birthday">Birthday</label>
+        <input id="birthday" name="birthday" type="date" required />
+
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          required
+        />
+
+        <button class="submit" type="submit">Sign Up</button>
+      </form>
+
+      <p class="login">Already registered? <a href="/login">Log in</a></p>
+    </section>
+  </main>
+</body>
+</html>
