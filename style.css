@@ -1,8 +1,8 @@
 :root {
   color-scheme: dark;
   font-family: Arial, Helvetica, sans-serif;
-  background: #171619;
   color: #f3f0f2;
+  background: #171619;
 }
 
 * {
@@ -36,13 +36,13 @@ body {
   display: block;
   width: fit-content;
   margin: 0 auto 14px;
-  color: #f1d7ca;
-  font-size: 34px;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -2px;
-  text-decoration: none;
-  text-shadow: 2px 2px 0 #bd7052;
+}
+
+.logo img {
+  display: block;
+  width: 170px;
+  max-width: 100%;
+  height: auto;
 }
 
 h1 {
@@ -125,7 +125,6 @@ input:focus {
   border-color: #d1845e;
   box-shadow: 0 0 0 3px rgb(209 132 94 / 22%);
 }
-
 
 .submit-button {
   margin-top: 1px;
