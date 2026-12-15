@@ -9,60 +9,66 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="home.html" aria-label="SCARRED home">
+    <a class="brand" href="home.html">
       <img src="scarred-logo.png" alt="SCARRED">
     </a>
 
+    <nav class="top-nav" aria-label="Main">
+      <a class="selected" href="home.html">Home</a>
+      <a href="#friends">Friends</a>
+      <a href="#profile">Profile</a>
+    </nav>
+
     <form class="search" role="search" onsubmit="return false">
-      <input id="site-search" type="search" placeholder="Search SCARRED" aria-label="Search SCARRED">
+      <input type="search" placeholder="Search SCARRED" aria-label="Search SCARRED">
       <button type="submit" aria-label="Search">⌕</button>
     </form>
 
     <button id="sign-out" class="sign-out" type="button">Sign out</button>
   </header>
 
-  <div class="layout">
+  <div class="page">
     <aside class="sidebar">
-      <div class="profile">
+      <div class="user-card">
         <div class="avatar" id="avatar">?</div>
-        <div>
-          <span class="muted">Signed in as</span>
+        <div class="user-details">
           <strong id="side-username">Loading…</strong>
+          <span>SCARRED member</span>
         </div>
       </div>
 
-      <nav aria-label="Main navigation">
-        <a class="nav-link active" href="home.html"><span>⌂</span> Home</a>
-        <a class="nav-link" href="#profile"><span>◉</span> Profile</a>
-        <a class="nav-link" href="#friends"><span>♧</span> Friends</a>
-        <a class="nav-link" href="#settings"><span>⚙</span> Settings</a>
+      <nav class="side-nav" aria-label="Site navigation">
+        <a class="active" href="home.html"><span>⌂</span> Home</a>
+        <a href="#profile"><span>◉</span> Profile</a>
+        <a href="#friends"><span>♧</span> Friends</a>
+        <a href="#settings"><span>⚙</span> Settings</a>
       </nav>
     </aside>
 
-    <main class="content">
-      <section class="welcome">
-        <p class="eyebrow">SCARRED COMMUNITY</p>
-        <h1>Welcome, <span id="page-username">…</span></h1>
-        <p class="muted">Your space. Your people. Your story.</p>
-      </section>
+    <main class="main">
+      <h1>Home</h1>
 
-      <section class="friends panel" id="friends">
-        <div class="section-heading">
-          <div>
-            <h2>Friends</h2>
-            <p class="muted">Your friends will appear here.</p>
-          </div>
-          <span class="count">0</span>
+      <section id="friends" class="friends-section">
+        <div class="section-title">
+          <h2>Friends <span class="friend-count">(0)</span></h2>
+          <span class="section-note">Your friends will appear here</span>
         </div>
 
-        <div class="empty-state">
-          <div class="empty-icon" aria-hidden="true">♧</div>
-          <h3>No friends yet</h3>
-          <p class="muted">When you add friends, you’ll see them here.</p>
+        <div class="friends-empty">
+          <div class="add-friend" aria-hidden="true">+</div>
+          <p>No friends yet</p>
+        </div>
+      </section>
+
+      <section class="welcome-card">
+        <span class="welcome-mark" aria-hidden="true">S</span>
+        <div>
+          <p class="eyebrow">WELCOME TO SCARRED</p>
+          <h2><span id="page-username">…</span></h2>
+          <p class="welcome-copy">Your home page is ready.</p>
         </div>
       </section>
     </main>
   </div>
 </body>
 </html>
-
