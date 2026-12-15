@@ -1,39 +1,41 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const supabase = createClient(
-  "https://vwaxehfjvudjmnxxboxr.supabase.co",
-  "sb_publishable_5J4-LLbsamFy_4CQsh0s6w_XKhboD0y"
-);
+const SUPABASE_URL = "https://vwaxehfjvudjmnxxboxr.supabase.co";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const form = document.querySelector("#signup-form");
-const message = document.querySelector("#signup-message");
-const submitButton = form.querySelector(".submit");
+const message = document.querySelector("#message");
+const submitButton = form.querySelector(".signup-button");
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  message.textContent = "Creating your account…";
+  message.textContent = "";
   submitButton.disabled = true;
+  submitButton.textContent = "Creating account…";
 
-  const username = document.querySelector("#username").value.trim();
-  const email = document.querySelector("#email").value.trim();
-  const password = document.querySelector("#password").value;
+  const email = form.email.value.trim();
+  const password = form.password.value;
 
-  const { error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { username }
-    }
-  });
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password
+    });
 
-  if (error) {
-    message.textContent = error.message;
-  } else {
-    message.textContent =
-      "Account created. Check your email for a confirmation link.";
+    if (error) throw error;
+
+    message.textContent = data.session
+      ? "Account created. You're signed in."
+      : "Account created. Check your email if confirmation is required.";
+
     form.reset();
+  } catch (error) {
+    message.textContent = error.message || "Could not create your account.";
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Create account";
   }
-
-  submitButton.disabled = false;
 });
