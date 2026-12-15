@@ -1,9 +1,7 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
 const SUPABASE_URL = "https://vwaxehfjvudjmnxxboxr.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_5J4-LLbsamFy_4CQsh0s6w_XKhboD0y";
 
-const db = supabase.createClient(SUPABASE\_URL, SUPABASE\_ANON\_KEY);
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const signupPanel = document.querySelector("#signup-panel");
 const loginPanel = document.querySelector("#login-panel");
