@@ -1,68 +1,63 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
-
 :root {
   color-scheme: dark;
-  font-family: "DM Sans", sans-serif;
-  background: #19181d;
-  color: #f1eff1;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #171619;
+  color: #f3f0f2;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
 body {
   min-height: 100vh;
-  margin: 0;
-  padding: 24px 18px;
   display: grid;
   place-items: center;
-  background: #19181d;
+  padding: 24px;
+  background: #171619;
 }
 
-.signup-card {
-  width: min(100%, 520px);
-  padding: 28px;
-  border: 1px solid #29282e;
-  border-radius: 16px;
-  background: #1b1a20;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+.card {
+  width: min(100%, 560px);
+  padding: 30px 34px 24px;
+  border: 1px solid #302d32;
+  border-radius: 18px;
+  background: #1c1a1e;
+  box-shadow: 0 16px 50px rgb(0 0 0 / 25%);
 }
 
-.site-logo {
+.logo {
   display: block;
-  width: 180px;
-  max-width: 100%;
-  max-height: 100px;
-  height: auto;
-  object-fit: contain;
-  margin: 0 auto 20px;
+  width: fit-content;
+  margin: 0 auto 14px;
+  color: #f1d7ca;
+  font-size: 34px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -2px;
+  text-decoration: none;
+  text-shadow: 2px 2px 0 #bd7052;
 }
 
 h1 {
   margin: 0 0 18px;
-  color: #f3f1f2;
   text-align: center;
-  font-size: 25px;
-  font-weight: 700;
+  font-size: 23px;
 }
 
-.subtitle {
-  margin: 0 0 22px;
-  color: #c2bec2;
-  text-align: center;
-  font-size: 14px;
-}
-
-button,
-input {
+.google-button,
+.submit-button {
   width: 100%;
-  min-height: 45px;
+  min-height: 48px;
   border-radius: 7px;
   font: inherit;
-}
-
-button {
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -71,31 +66,27 @@ button {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  border: 1px solid #39373e;
-  background: #242329;
-  color: #e7e4e7;
-  font-size: 14px;
-  font-weight: 600;
+  border: 1px solid #39353b;
+  background: #242126;
+  color: #f3f0f2;
 }
 
 .google-button:hover {
-  background: #2c2a31;
+  background: #2c282e;
 }
 
-.google-mark {
-  color: #e7e4e7;
-  font-weight: 700;
+.google-g {
   font-size: 17px;
+  font-weight: 800;
 }
 
 .divider {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 18px 0;
-  color: #b9b5ba;
+  gap: 12px;
+  margin: 17px 0;
+  color: #aaa4aa;
   font-size: 12px;
-  white-space: nowrap;
 }
 
 .divider::before,
@@ -103,88 +94,93 @@ button {
   content: "";
   height: 1px;
   flex: 1;
-  background: #37353b;
+  background: #39353b;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
 }
 
 label {
-  display: block;
-  margin: 12px 0 5px;
-  color: #dedade;
-  font-size: 12px;
-  font-weight: 500;
+  margin: 0 0 6px;
+  color: #d5d0d4;
+  font-size: 13px;
 }
 
 input {
-  padding: 0 11px;
-  border: 1px solid #d7d6df;
+  width: 100%;
+  height: 42px;
+  margin: 0 0 14px;
+  padding: 0 12px;
+  border: 1px solid #d5d2d9;
+  border-radius: 7px;
   outline: none;
-  background: #f0f0f8;
-  color: #25242a;
-  font-size: 14px;
-}
-
-input::placeholder {
-  color: #73717a;
+  background: #f0eff4;
+  color: #1d1b20;
+  font: inherit;
 }
 
 input:focus {
-  border-color: #d07d59;
-  box-shadow: 0 0 0 2px rgba(208, 125, 89, 0.22);
+  border-color: #d1845e;
+  box-shadow: 0 0 0 3px rgb(209 132 94 / 22%);
 }
 
-input[type="date"] {
-  color-scheme: light;
+.submit-button {
+  margin-top: 1px;
+  border: 0;
+  background: #ca7955;
+  color: #fff8f5;
 }
 
-.signup-button {
-  margin-top: 16px;
-  border: 1px solid #d17a55;
-  background: #cc7955;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
+.submit-button:hover {
+  background: #d1845e;
 }
 
-.signup-button:hover {
-  background: #d98761;
-}
-
-.signup-button:disabled {
+button:disabled {
   cursor: wait;
-  opacity: 0.65;
+  opacity: 0.7;
+}
+
+.switch-link {
+  margin: 18px 0 0;
+  color: #c9c4c9;
+  text-align: center;
+  font-size: 14px;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #d1845e;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  text-decoration: underline;
 }
 
 .message {
-  min-height: 18px;
-  margin: 10px 0 0;
-  color: #d8d5d8;
-  font-size: 12px;
-  text-align: left;
-}
-
-.login-prompt {
-  margin: 18px 0 0;
-  color: #c2bec2;
+  min-height: 20px;
+  margin: 14px 0 0;
+  color: #e1b39d;
   text-align: center;
   font-size: 13px;
 }
 
-a {
-  color: #d98761;
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
+[hidden] {
+  display: none !important;
 }
 
 @media (max-width: 480px) {
-  .signup-card {
-    padding: 24px 20px;
+  body {
+    padding: 14px;
   }
 
-  h1 {
-    font-size: 23px;
+  .card {
+    padding: 25px 20px 20px;
   }
 }
-
