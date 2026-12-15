@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scarred</title>
+  <link rel="icon" type="image/png" href="short logo.png">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js" defer></script>
 </head>
-  <link rel="icon" type="image/png" href="short logo.png">
 <body>
   <main class="card">
     <a class="logo" href="#" aria-label="SCARRED home">
@@ -111,6 +111,26 @@
         Don’t have an account?
         <button class="text-button" id="show-signup" type="button">Sign up</button>
       </p>
+    </section>
+
+    <section id="username-panel" hidden>
+      <h1>Choose your username</h1>
+      <p>Pick a unique username to finish creating your account.</p>
+
+      <form id="username-form">
+        <label for="google-username">Username</label>
+        <input
+          id="google-username"
+          name="username"
+          type="text"
+          minlength="3"
+          maxlength="24"
+          autocomplete="username"
+          required
+        >
+
+        <button class="submit-button" type="submit">Continue</button>
+      </form>
     </section>
 
     <p id="message" class="message" role="status" aria-live="polite"></p>
