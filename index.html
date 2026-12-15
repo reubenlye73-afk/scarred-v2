@@ -1,60 +1,78 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SCARRED</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="signup-card">
-    <img class="site-logo" src="logo scarred.png" alt="SCARRED logo">
+  <main class="card">
+    <a class="logo" href="#" aria-label="SCARRED home">SCARRED</a>
 
-    <h1>Create your account</h1>
+    <section id="signup-panel">
+      <h1>Create your account</h1>
 
-    <button id="google-button" class="google-button" type="button">
-      <span class="google-mark" aria-hidden="true">G</span>
-      Continue with Google
-    </button>
+      <button class="google-button" id="google-signup" type="button">
+        <span class="google-g" aria-hidden="true">G</span>
+        Continue with Google
+      </button>
 
-    <div class="divider"><span>or sign up with email</span></div>
+      <div class="divider"><span>or sign up with email</span></div>
 
-    <form id="signup-form">
-      <label for="username">Username</label>
-      <input
-        id="username"
-        name="username"
-        type="text"
-        autocomplete="username"
-        minlength="3"
-        maxlength="24"
-        required
-      >
+      <form id="signup-form">
+        <label for="signup-username">Username</label>
+        <input id="signup-username" name="username" type="text"
+               minlength="3" maxlength="24" autocomplete="username" required>
 
-      <label for="email">Email</label>
-      <input
-        id="email"
-        name="email"
-        type="email"
-        autocomplete="email"
-        required
-      >
+        <label for="signup-email">Email</label>
+        <input id="signup-email" name="email" type="email"
+               autocomplete="email" required>
 
-      <label for="password">Password</label>
-      <input
-        id="password"
-        name="password"
-        type="password"
-        autocomplete="new-password"
-        minlength="6"
-        required
-      >
+        <label for="signup-password">Password</label>
+        <input id="signup-password" name="password" type="password"
+               minlength="6" autocomplete="new-password" required>
 
-      <button class="signup-button" type="submit">Sign Up</button>
-      <p id="message" class="message" role="status" aria-live="polite"></p>
-    </form>
+        <button class="submit-button" type="submit">Sign Up</button>
+      </form>
+
+      <p class="switch-link">
+        Already have an account?
+        <button type="button" class="text-button" id="show-login">Log in</button>
+      </p>
+    </section>
+
+    <section id="login-panel" hidden>
+      <h1>Welcome back</h1>
+
+      <button class="google-button" id="google-login" type="button">
+        <span class="google-g" aria-hidden="true">G</span>
+        Continue with Google
+      </button>
+
+      <div class="divider"><span>or log in with email</span></div>
+
+      <form id="login-form">
+        <label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email"
+               autocomplete="email" required>
+
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password"
+               autocomplete="current-password" required>
+
+        <button class="submit-button" type="submit">Log In</button>
+      </form>
+
+      <p class="switch-link">
+        Don’t have an account?
+        <button type="button" class="text-button" id="show-signup">Sign up</button>
+      </p>
+    </section>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
   </main>
-
-  <script type="module" src="script.js"></script>
 </body>
 </html>
