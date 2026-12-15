@@ -5,7 +5,8 @@ const supabase = createClient(
   "sb_publishable_5J4-LLbsamFy_4CQsh0s6w_XKhboD0y"
 );
 
-const { data: { session }, error } = await supabase.auth.getSession();
+const { data, error } = await supabase.auth.getSession();
+const session = data?.session;
 
 if (error || !session) {
   window.location.replace("index.html");
@@ -16,10 +17,15 @@ if (error || !session) {
     user.email?.split("@")[0] ||
     "Player";
 
+  const role = user.app_metadata?.role === "owner" ? "Owner" : "Member";
+
   document.querySelector("#page-username").textContent = username;
   document.querySelector("#side-username").textContent = username;
   document.querySelector("#avatar").textContent =
     username.trim().charAt(0).toUpperCase() || "?";
+
+  const roleLabel = document.querySelector(".user-details span");
+  if (roleLabel) roleLabel.textContent = role;
 }
 
 document.querySelector("#sign-out").addEventListener("click", async () => {
