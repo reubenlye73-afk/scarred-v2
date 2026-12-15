@@ -51,24 +51,21 @@ h1 {
   font-size: 23px;
 }
 
-.google-button,
-.submit-button {
-  width: 100%;
-  min-height: 48px;
-  border-radius: 7px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .google-button {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
   border: 1px solid #39353b;
+  border-radius: 7px;
   background: #242126;
   color: #f3f0f2;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .google-button:hover {
@@ -76,8 +73,20 @@ h1 {
 }
 
 .google-g {
-  font-size: 17px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 19px;
   font-weight: 800;
+  background: conic-gradient(
+    from -45deg,
+    #4285f4 0deg 90deg,
+    #34a853 90deg 180deg,
+    #fbbc05 180deg 250deg,
+    #ea4335 250deg 310deg,
+    #4285f4 310deg 360deg
+  );
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
 }
 
 .divider {
@@ -127,10 +136,16 @@ input:focus {
 }
 
 .submit-button {
+  width: 100%;
+  min-height: 48px;
   margin-top: 1px;
   border: 0;
+  border-radius: 7px;
   background: #ca7955;
   color: #fff8f5;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .submit-button:hover {
