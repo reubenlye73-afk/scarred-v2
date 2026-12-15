@@ -3,63 +3,112 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const SUPABASE_URL = "https://vwaxehfjvudjmnxxboxr.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_5J4-LLbsamFy_4CQsh0s6w_XKhboD0y";
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-const form = document.querySelector("#signup-form");
+const signupPanel = document.querySelector("#signup-panel");
+const loginPanel = document.querySelector("#login-panel");
 const message = document.querySelector("#message");
-const googleButton = document.querySelector("#google-button");
-const submitButton = form.querySelector(".signup-button");
 
-googleButton.addEventListener("click", async () => {
-  googleButton.disabled = true;
-  message.textContent = "";
+function setMessage(text) {
+  message.textContent = text;
+}
 
-  const { error } = await supabase.auth.signInWithOAuth({
+function setBusy(form, busy) {
+  const button = form.querySelector('button[type="submit"]');
+  if (button) {
+    button.disabled = busy;
+    button.textContent = busy ? "Please wait…" : button.dataset.label;
+  }
+}
+
+document.querySelectorAll('button[type="submit"]').forEach((button) => {
+  button.dataset.label = button.textContent;
+});
+
+document.querySelector("#show-login").addEventListener("click", () => {
+  signupPanel.hidden = true;
+  loginPanel.hidden = false;
+  setMessage("");
+});
+
+document.querySelector("#show-signup").addEventListener("click", () => {
+  loginPanel.hidden = true;
+  signupPanel.hidden = false;
+  setMessage("");
+});
+
+document.querySelector("#signup-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const username = String(data.get("username")).trim();
+  const email = String(data.get("email")).trim();
+  const password = String(data.get("password"));
+
+  if (username.length < 3 || username.length > 24) {
+    setMessage("Username must be between 3 and 24 characters.");
+    return;
+  }
+
+  setBusy(form, true);
+  setMessage("");
+
+  const { error } = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { username }
+    }
+  });
+
+  setBusy(form, false);
+
+  if (error) {
+    setMessage(error.message);
+    return;
+  }
+
+  setMessage("Account created. Check your email if confirmation is enabled.");
+});
+
+document.querySelector("#login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+
+  setBusy(form, true);
+  setMessage("");
+
+  const { error } = await db.auth.signInWithPassword({
+    email: String(data.get("email")).trim(),
+    password: String(data.get("password"))
+  });
+
+  setBusy(form, false);
+
+  if (error) {
+    setMessage(error.message);
+    return;
+  }
+
+  setMessage("You’re logged in.");
+});
+
+async function signInWithGoogle() {
+  setMessage("");
+
+  const { error } = await db.auth.signInWithOAuth({
     provider: "google",
     options: {
       redirectTo: window.location.origin
     }
   });
 
-  if (error) {
-    message.textContent = error.message;
-    googleButton.disabled = false;
-  }
-});
+  if (error) setMessage(error.message);
+}
 
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  message.textContent = "";
-  submitButton.disabled = true;
-  submitButton.textContent = "Creating account…";
-
-  const username = form.username.value.trim();
-  const email = form.email.value.trim();
-  const password = form.password.value;
-
-  try {
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { username }
-      }
-    });
-
-    if (error) throw error;
-
-    message.textContent = data.session
-      ? "Account created. You're signed in."
-      : "Account created. Check your email if confirmation is required.";
-
-    form.reset();
-  } catch (error) {
-    message.textContent = error.message || "Could not create your account.";
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "Sign Up";
-  }
-});
+document.querySelector("#google-signup").addEventListener("click", signInWithGoogle);
+document.querySelector("#google-login").addEventListener("click", signInWithGoogle);
 
 
