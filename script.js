@@ -3,8 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const SUPABASE_URL = "https://vwaxehfjvudjmnxxboxr.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_5J4-LLbsamFy_4CQsh0s6w_XKhboD0y";
 
-const { createClient } = supabase;
-const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const db = supabase.createClient(SUPABASE\_URL, SUPABASE\_ANON\_KEY);
 
 const signupPanel = document.querySelector("#signup-panel");
 const loginPanel = document.querySelector("#login-panel");
@@ -16,10 +15,8 @@ function setMessage(text) {
 
 function setBusy(form, busy) {
   const button = form.querySelector('button[type="submit"]');
-  if (button) {
-    button.disabled = busy;
-    button.textContent = busy ? "Please wait…" : button.dataset.label;
-  }
+  button.disabled = busy;
+  button.textContent = busy ? "Please wait…" : button.dataset.label;
 }
 
 document.querySelectorAll('button[type="submit"]').forEach((button) => {
@@ -40,6 +37,7 @@ document.querySelector("#show-signup").addEventListener("click", () => {
 
 document.querySelector("#signup-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+
   const form = event.currentTarget;
   const data = new FormData(form);
   const username = String(data.get("username")).trim();
@@ -66,14 +64,14 @@ document.querySelector("#signup-form").addEventListener("submit", async (event) 
 
   if (error) {
     setMessage(error.message);
-    return;
+  } else {
+    setMessage("Account created. Check your email if confirmation is enabled.");
   }
-
-  setMessage("Account created. Check your email if confirmation is enabled.");
 });
 
 document.querySelector("#login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+
   const form = event.currentTarget;
   const data = new FormData(form);
 
@@ -89,10 +87,9 @@ document.querySelector("#login-form").addEventListener("submit", async (event) =
 
   if (error) {
     setMessage(error.message);
-    return;
+  } else {
+    setMessage("You’re logged in.");
   }
-
-  setMessage("You’re logged in.");
 });
 
 async function signInWithGoogle() {
@@ -105,10 +102,15 @@ async function signInWithGoogle() {
     }
   });
 
-  if (error) setMessage(error.message);
+  if (error) {
+    setMessage(error.message);
+  }
 }
 
-document.querySelector("#google-signup").addEventListener("click", signInWithGoogle);
-document.querySelector("#google-login").addEventListener("click", signInWithGoogle);
+document
+  .querySelector("#google-signup")
+  .addEventListener("click", signInWithGoogle);
 
-
+document
+  .querySelector("#google-login")
+  .addEventListener("click", signInWithGoogle);
