@@ -8,7 +8,7 @@
 </head>
 <body>
   <main class="signup-card">
-    <img class="site-logo" src="logo scarred.png" alt="SCARRED logo">
+    <img class="site-logo" src="your-logo.png" alt="SCARRED logo">
 
     <h1>Create your account</h1>
     <p class="subtitle">Join SCARRED to get started.</p>
@@ -21,14 +21,38 @@
     <div class="divider"><span>or sign up with email</span></div>
 
     <form id="signup-form">
+      <label for="username">Username</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        autocomplete="username"
+        minlength="3"
+        maxlength="24"
+        placeholder="Choose a username"
+        required
+      >
+
       <label for="email">Email</label>
-      <input id="email" name="email" type="email" autocomplete="email"
-             placeholder="you@example.com" required>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        required
+      >
 
       <label for="password">Password</label>
-      <input id="password" name="password" type="password"
-             autocomplete="new-password" minlength="6"
-             placeholder="At least 6 characters" required>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        minlength="6"
+        placeholder="At least 6 characters"
+        required
+      >
 
       <button class="signup-button" type="submit">Create account</button>
       <p id="message" class="message" role="status" aria-live="polite"></p>
