@@ -7,7 +7,25 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const form = document.querySelector("#signup-form");
 const message = document.querySelector("#message");
+const googleButton = document.querySelector("#google-button");
 const submitButton = form.querySelector(".signup-button");
+
+googleButton.addEventListener("click", async () => {
+  googleButton.disabled = true;
+  message.textContent = "";
+
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: window.location.origin
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    googleButton.disabled = false;
+  }
+});
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -40,7 +58,8 @@ form.addEventListener("submit", async (event) => {
     message.textContent = error.message || "Could not create your account.";
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "Create account";
+    submitButton.textContent = "Sign Up";
   }
 });
+
 
