@@ -1,7 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const SUPABASE_URL = "https://vwaxehfjvudjmnxxboxr.supabase.co";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_ANON_KEY = "sb_publishable_5J4-LLbsamFy_4CQsh0s6w_XKhboD0y";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -16,13 +16,17 @@ form.addEventListener("submit", async (event) => {
   submitButton.disabled = true;
   submitButton.textContent = "Creating account…";
 
+  const username = form.username.value.trim();
   const email = form.email.value.trim();
   const password = form.password.value;
 
   try {
     const { data, error } = await supabase.auth.signUp({
       email,
-      password
+      password,
+      options: {
+        data: { username }
+      }
     });
 
     if (error) throw error;
@@ -39,3 +43,4 @@ form.addEventListener("submit", async (event) => {
     submitButton.textContent = "Create account";
   }
 });
+
