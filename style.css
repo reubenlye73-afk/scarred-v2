@@ -113,11 +113,11 @@ input {
   height: 42px;
   margin: 0 0 14px;
   padding: 0 12px;
-  border: 1px solid #d5d2d9;
+  border: 1px solid #454047;
   border-radius: 7px;
   outline: none;
-  background: #f0eff4;
-  color: #1d1b20;
+  background: #242126;
+  color: #f3f0f2;
   font: inherit;
 }
 
@@ -125,6 +125,7 @@ input:focus {
   border-color: #d1845e;
   box-shadow: 0 0 0 3px rgb(209 132 94 / 22%);
 }
+
 
 .submit-button {
   margin-top: 1px;
