@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign up | SCARRED</title>
+  <title>SCARRED</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,9 +11,8 @@
     <img class="site-logo" src="logo scarred.png" alt="SCARRED logo">
 
     <h1>Create your account</h1>
-    <p class="subtitle">Join SCARRED to get started.</p>
 
-    <button class="google-button" type="button">
+    <button id="google-button" class="google-button" type="button">
       <span class="google-mark" aria-hidden="true">G</span>
       Continue with Google
     </button>
@@ -29,7 +28,6 @@
         autocomplete="username"
         minlength="3"
         maxlength="24"
-        placeholder="Choose a username"
         required
       >
 
@@ -39,7 +37,6 @@
         name="email"
         type="email"
         autocomplete="email"
-        placeholder="you@example.com"
         required
       >
 
@@ -50,20 +47,14 @@
         type="password"
         autocomplete="new-password"
         minlength="6"
-        placeholder="At least 6 characters"
         required
       >
 
-      <button class="signup-button" type="submit">Create account</button>
+      <button class="signup-button" type="submit">Sign Up</button>
       <p id="message" class="message" role="status" aria-live="polite"></p>
     </form>
-
-    <p class="login-prompt">
-      Already have an account? <a href="#">Sign in</a>
-    </p>
   </main>
 
   <script type="module" src="script.js"></script>
 </body>
 </html>
-
