@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SCARRED</title>
+  <title>SCARRED — Create your account</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js" defer></script>
@@ -18,7 +18,12 @@
       <h1>Create your account</h1>
 
       <button class="google-button" id="google-signup" type="button">
-        <span class="google-g" aria-hidden="true">G</span>
+        <img
+          class="google-icon"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Google%20%22G%22%20logo.svg"
+          alt=""
+          aria-hidden="true"
+        >
         Continue with Google
       </button>
 
@@ -26,16 +31,34 @@
 
       <form id="signup-form">
         <label for="signup-username">Username</label>
-        <input id="signup-username" name="username" type="text"
-               minlength="3" maxlength="24" autocomplete="username" required>
+        <input
+          id="signup-username"
+          name="username"
+          type="text"
+          minlength="3"
+          maxlength="24"
+          autocomplete="username"
+          required
+        >
 
         <label for="signup-email">Email</label>
-        <input id="signup-email" name="email" type="email"
-               autocomplete="email" required>
+        <input
+          id="signup-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+        >
 
         <label for="signup-password">Password</label>
-        <input id="signup-password" name="password" type="password"
-               minlength="6" autocomplete="new-password" required>
+        <input
+          id="signup-password"
+          name="password"
+          type="password"
+          minlength="6"
+          autocomplete="new-password"
+          required
+        >
 
         <button class="submit-button" type="submit">Sign Up</button>
       </form>
@@ -50,7 +73,12 @@
       <h1>Welcome back</h1>
 
       <button class="google-button" id="google-login" type="button">
-        <span class="google-g" aria-hidden="true">G</span>
+        <img
+          class="google-icon"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Google%20%22G%22%20logo.svg"
+          alt=""
+          aria-hidden="true"
+        >
         Continue with Google
       </button>
 
@@ -58,12 +86,22 @@
 
       <form id="login-form">
         <label for="login-email">Email</label>
-        <input id="login-email" name="email" type="email"
-               autocomplete="email" required>
+        <input
+          id="login-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+        >
 
         <label for="login-password">Password</label>
-        <input id="login-password" name="password" type="password"
-               autocomplete="current-password" required>
+        <input
+          id="login-password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        >
 
         <button class="submit-button" type="submit">Log In</button>
       </form>
