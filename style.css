@@ -1,3 +1,12 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", sans-serif;
+  background: #0b0b0d;
+  color: #f4f1ef;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -5,154 +14,172 @@
 body {
   min-height: 100vh;
   margin: 0;
+  padding: 32px 18px;
   display: grid;
   place-items: center;
-  padding: 32px 16px;
-  background: #242223;
-  color: #f5f3f3;
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%, #292022 0%, transparent 55%),
+    #0b0b0d;
 }
 
-.signup {
-  width: min(100%, 380px);
+.signup-card {
+  width: min(100%, 520px);
+  padding: 42px;
+  border: 1px solid #343033;
+  border-radius: 18px;
+  background: rgba(19, 18, 20, 0.96);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
 }
 
-.logo {
-  margin: 0 0 18px;
-  color: #f4eee9;
-  font-size: 42px;
-  font-weight: 1000;
-  font-style: italic;
-  letter-spacing: -3px;
-  line-height: 1;
-  text-align: center;
-  -webkit-text-stroke: 1px #d77950;
-  text-shadow: 2px 3px 0 #9f4c39;
-}
-
-.card {
-  padding: 24px;
-  border: 1px solid #343239;
-  border-radius: 15px;
-  background: #1c1b21;
-  box-shadow: 0 12px 30px rgb(0 0 0 / 22%);
+.site-logo {
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+  max-height: 100px;
+  object-fit: contain;
+  margin: 0 auto 28px;
 }
 
 h1 {
-  margin: 0 0 20px;
-  font-size: 21px;
+  margin: 0;
   text-align: center;
+  font-size: 30px;
+  letter-spacing: -0.8px;
+}
+
+.subtitle {
+  margin: 10px 0 28px;
+  color: #a9a3a5;
+  text-align: center;
+  font-size: 15px;
+}
+
+button,
+input {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 9px;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 .google-button {
-  width: 100%;
-  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  border: 1px solid #46434b;
-  border-radius: 8px;
-  background: #28262d;
-  color: #f5f3f3;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: not-allowed;
-  opacity: 0.8;
+  gap: 11px;
+  border: 1px solid #494448;
+  background: #211f22;
+  color: #f4f1ef;
+  font-weight: 600;
+}
+
+.google-button:hover {
+  background: #2a272a;
 }
 
 .google-mark {
   color: #fff;
+  font-weight: 700;
   font-size: 18px;
-  font-weight: 800;
 }
 
 .divider {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 18px 0;
-  color: #aaa6ad;
-  font-size: 12px;
+  gap: 14px;
+  margin: 25px 0;
+  color: #898386;
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .divider::before,
 .divider::after {
+  content: "";
   height: 1px;
   flex: 1;
-  background: #3b3940;
-  content: "";
+  background: #373337;
 }
 
 label {
   display: block;
-  margin: 0 0 6px;
-  color: #d5d1d5;
-  font-size: 12px;
+  margin: 17px 0 8px;
+  color: #e9e5e6;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 input {
-  width: 100%;
-  height: 42px;
-  margin: 0 0 13px;
-  padding: 0 11px;
-  border: 1px solid #403d47;
-  border-radius: 7px;
+  padding: 0 14px;
+  border: 1px solid #403b40;
   outline: none;
-  background: #111016;
-  color: #f5f3f3;
-  font: inherit;
+  background: #111012;
+  color: #f4f1ef;
+}
+
+input::placeholder {
+  color: #777176;
 }
 
 input:focus {
-  border-color: #d77950;
-  box-shadow: 0 0 0 2px rgb(215 121 80 / 18%);
+  border-color: #c34b53;
+  box-shadow: 0 0 0 3px rgba(195, 75, 83, 0.16);
 }
 
-.submit {
-  width: 100%;
-  min-height: 43px;
-  margin-top: 3px;
+.signup-button {
+  margin-top: 23px;
   border: 0;
-  border-radius: 7px;
-  background: #d4774d;
+  background: #b83d48;
   color: white;
-  font-size: 14px;
   font-weight: 700;
-  cursor: pointer;
 }
 
-.submit:hover {
-  background: #e08457;
+.signup-button:hover {
+  background: #ca4853;
 }
 
-#signup-message {
-  min-height: 18px;
+.signup-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.message {
+  min-height: 20px;
   margin: 12px 0 0;
-  color: #d5d1d5;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.login {
-  margin: 20px 0 0;
-  color: #aaa6ad;
-  font-size: 12px;
+  color: #d8a6aa;
+  font-size: 14px;
   text-align: center;
 }
 
-.login a {
-  color: #e18a5d;
+.login-prompt {
+  margin: 22px 0 0;
+  color: #a9a3a5;
+  text-align: center;
+  font-size: 14px;
+}
+
+a {
+  color: #e66b74;
   text-decoration: none;
 }
 
-@media (max-width: 420px) {
-  .card {
-    padding: 21px 18px;
+a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .signup-card {
+    padding: 30px 22px;
   }
 
-  .logo {
-    font-size: 38px;
+  h1 {
+    font-size: 26px;
   }
 }
+
 
