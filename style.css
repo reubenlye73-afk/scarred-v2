@@ -3,8 +3,8 @@
 :root {
   color-scheme: dark;
   font-family: "DM Sans", sans-serif;
-  background: #0b0b0d;
-  color: #f4f1ef;
+  background: #09090b;
+  color: #f5f3f4;
 }
 
 * {
@@ -18,31 +18,32 @@ body {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(ellipse at 50% 0%, #292022 0%, transparent 55%),
-    #0b0b0d;
+    radial-gradient(ellipse at 50% 0%, rgba(126, 24, 36, 0.25), transparent 58%),
+    #09090b;
 }
 
 .signup-card {
   width: min(100%, 520px);
   padding: 42px;
-  border: 1px solid #343033;
+  border: 1px solid #3a2529;
   border-radius: 18px;
-  background: rgba(19, 18, 20, 0.96);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  background: #141214;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
 }
 
 .site-logo {
   display: block;
   width: 180px;
   max-width: 100%;
-  height: auto;
   max-height: 100px;
+  height: auto;
   object-fit: contain;
   margin: 0 auto 28px;
 }
 
 h1 {
   margin: 0;
+  color: #fff7f7;
   text-align: center;
   font-size: 30px;
   letter-spacing: -0.8px;
@@ -50,7 +51,7 @@ h1 {
 
 .subtitle {
   margin: 10px 0 28px;
-  color: #a9a3a5;
+  color: #b6aaad;
   text-align: center;
   font-size: 15px;
 }
@@ -72,20 +73,22 @@ button {
   align-items: center;
   justify-content: center;
   gap: 11px;
-  border: 1px solid #494448;
-  background: #211f22;
-  color: #f4f1ef;
+  border: 1px solid #51474a;
+  background: #211e20;
+  color: #f7f4f5;
   font-weight: 600;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 
 .google-button:hover {
-  background: #2a272a;
+  border-color: #766267;
+  background: #2b2629;
 }
 
 .google-mark {
   color: #fff;
-  font-weight: 700;
   font-size: 18px;
+  font-weight: 700;
 }
 
 .divider {
@@ -93,7 +96,7 @@ button {
   align-items: center;
   gap: 14px;
   margin: 25px 0;
-  color: #898386;
+  color: #a59a9d;
   font-size: 13px;
   white-space: nowrap;
 }
@@ -103,44 +106,47 @@ button {
   content: "";
   height: 1px;
   flex: 1;
-  background: #373337;
+  background: #3a3033;
 }
 
 label {
   display: block;
   margin: 17px 0 8px;
-  color: #e9e5e6;
+  color: #eee8ea;
   font-size: 14px;
   font-weight: 500;
 }
 
 input {
   padding: 0 14px;
-  border: 1px solid #403b40;
+  border: 1px solid #51464a;
   outline: none;
-  background: #111012;
-  color: #f4f1ef;
+  background: #0e0d0f;
+  color: #fff7f7;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 input::placeholder {
-  color: #777176;
+  color: #8f8588;
 }
 
 input:focus {
-  border-color: #c34b53;
-  box-shadow: 0 0 0 3px rgba(195, 75, 83, 0.16);
+  border-color: #e04453;
+  box-shadow: 0 0 0 3px rgba(224, 68, 83, 0.2);
 }
 
 .signup-button {
   margin-top: 23px;
-  border: 0;
-  background: #b83d48;
-  color: white;
+  border: 1px solid #e04453;
+  background: #c52f40;
+  color: #fff;
   font-weight: 700;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 
 .signup-button:hover {
-  background: #ca4853;
+  border-color: #f05a67;
+  background: #dd3b4c;
 }
 
 .signup-button:disabled {
@@ -151,24 +157,25 @@ input:focus {
 .message {
   min-height: 20px;
   margin: 12px 0 0;
-  color: #d8a6aa;
+  color: #ff9ca5;
   font-size: 14px;
   text-align: center;
 }
 
 .login-prompt {
   margin: 22px 0 0;
-  color: #a9a3a5;
+  color: #b6aaad;
   text-align: center;
   font-size: 14px;
 }
 
 a {
-  color: #e66b74;
+  color: #ff6876;
   text-decoration: none;
 }
 
 a:hover {
+  color: #ff929b;
   text-decoration: underline;
 }
 
