@@ -1,11 +1,26 @@
 const SUPABASE_URL = "https://vwaxehfjvudjmnxxboxr.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_5J4-LLbsamFy_4CQsh0s6w_XKhboD0y";
+const SUPABASE_ANON_KEY =
+  "sb_publishable_5J4-LLbsamFy_4CQsh0s6w_XKhboD0y";
+const HOME_PAGE = "home.html";
 
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const signupPanel = document.querySelector("#signup-panel");
 const loginPanel = document.querySelector("#login-panel");
 const message = document.querySelector("#message");
+
+// Supabase saves the session in the browser. If the user is already signed in,
+// send them straight to the game page.
+db.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    setMessage(error.message);
+    return;
+  }
+
+  if (data.session) {
+    window.location.replace(HOME_PAGE);
+  }
+});
 
 function setMessage(text) {
   message.textContent = text;
@@ -50,7 +65,7 @@ document.querySelector("#signup-form").addEventListener("submit", async (event) 
   setBusy(form, true);
   setMessage("");
 
-  const { error } = await db.auth.signUp({
+  const { data: signupData, error } = await db.auth.signUp({
     email,
     password,
     options: {
@@ -62,8 +77,14 @@ document.querySelector("#signup-form").addEventListener("submit", async (event) 
 
   if (error) {
     setMessage(error.message);
+    return;
+  }
+
+  // When email confirmation is disabled, signup usually returns a session.
+  if (signupData.session) {
+    window.location.replace(HOME_PAGE);
   } else {
-    setMessage("Account created. Check your email if confirmation is enabled.");
+    setMessage("Account created. Check your email to confirm your account.");
   }
 });
 
@@ -85,9 +106,10 @@ document.querySelector("#login-form").addEventListener("submit", async (event) =
 
   if (error) {
     setMessage(error.message);
-  } else {
-    setMessage("You’re logged in.");
+    return;
   }
+
+  window.location.replace(HOME_PAGE);
 });
 
 async function signInWithGoogle() {
@@ -96,7 +118,7 @@ async function signInWithGoogle() {
   const { error } = await db.auth.signInWithOAuth({
     provider: "google",
     options: {
-      redirectTo: window.location.origin
+      redirectTo: `${window.location.origin}/${HOME_PAGE}`
     }
   });
 
