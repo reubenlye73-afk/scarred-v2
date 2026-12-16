@@ -70,13 +70,13 @@ body {
 }
 
 .search {
-  width: min(330px, 32vw);
   height: 36px;
+  width: min(330px, 32vw);
   margin-left: auto;
   display: flex;
-  background: #11100f;
   border: 1px solid var(--line);
   border-radius: 6px;
+  background: #11100f;
 }
 
 .search input {
@@ -255,9 +255,9 @@ h1 {
   gap: 18px;
   margin-top: 25px;
   padding: 22px;
-  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 8px;
+  background: var(--surface);
 }
 
 .welcome-mark {
@@ -289,7 +289,7 @@ h1 {
   color: var(--muted);
 }
 
-/* Profile editor */
+/* Profile editor styles, used by profile.html */
 
 .profile-editor {
   margin-top: 28px;
