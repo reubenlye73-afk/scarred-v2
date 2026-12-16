@@ -3,11 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Scarred — Home</title>
+  <title>SCARRED — Home</title>
+
+  <link rel="icon" type="image/png" href="scarred-logo.png">
   <link rel="stylesheet" href="home.css">
+
+  <!-- Loads the 3D model viewer used by the avatar preview -->
+  <script
+    type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+  </script>
+
   <script type="module" src="home.js"></script>
 </head>
-  <link rel="icon" type="image/png" href="short logo.png">
+
 <body>
   <header class="topbar">
     <a class="brand" href="home.html">
@@ -17,11 +26,14 @@
     <nav class="top-nav" aria-label="Main">
       <a class="selected" href="home.html">Home</a>
       <a href="#friends">Friends</a>
-      <a href="#profile">Profile</a>
+      <a href="#profile-editor">Profile</a>
     </nav>
 
     <form class="search" role="search" onsubmit="return false">
-      <input type="search" placeholder="Search SCARRED" aria-label="Search SCARRED">
+      <input
+        type="search"
+        placeholder="Search SCARRED"
+        aria-label="Search SCARRED">
       <button type="submit" aria-label="Search">⌕</button>
     </form>
 
@@ -32,6 +44,7 @@
     <aside class="sidebar">
       <div class="user-card">
         <div class="avatar" id="avatar">?</div>
+
         <div class="user-details">
           <strong id="side-username">Loading…</strong>
           <span>SCARRED member</span>
@@ -40,7 +53,7 @@
 
       <nav class="side-nav" aria-label="Site navigation">
         <a class="active" href="home.html"><span>⌂</span> Home</a>
-        <a href="#profile"><span>◉</span> Profile</a>
+        <a href="#profile-editor"><span>◉</span> Profile</a>
         <a href="#friends"><span>♧</span> Friends</a>
         <a href="#settings"><span>⚙</span> Settings</a>
       </nav>
@@ -63,10 +76,47 @@
 
       <section class="welcome-card">
         <span class="welcome-mark" aria-hidden="true">S</span>
+
         <div>
           <p class="eyebrow">WELCOME TO SCARRED</p>
           <h2><span id="page-username">…</span></h2>
           <p class="welcome-copy">Your home page is ready.</p>
+        </div>
+      </section>
+
+      <section id="profile-editor" class="profile-editor">
+        <div class="section-title">
+          <h2>Profile editor</h2>
+          <span class="section-note">Customize your avatar</span>
+        </div>
+
+        <div class="editor-layout">
+          <div class="avatar-preview">
+            <model-viewer
+              id="avatar-model"
+              src="assets/scarred-avatar.glb"
+              alt="3D preview of your SCARRED avatar"
+              camera-controls
+              auto-rotate
+              shadow-intensity="1"
+              exposure="1">
+            </model-viewer>
+          </div>
+
+          <form id="avatar-form" class="avatar-controls">
+            <label for="body-color">Body color</label>
+            <input
+              id="body-color"
+              name="bodyColor"
+              type="color"
+              value="#FF8B63">
+
+            <button type="submit">Save avatar</button>
+
+            <p id="avatar-status" aria-live="polite">
+              Avatar customization will be available soon.
+            </p>
+          </form>
         </div>
       </section>
     </main>
