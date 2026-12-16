@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile editor</title>
+
+  <link rel="icon" type="image/png" href="scarred-logo.png">
+  <link rel="stylesheet" href="home.css">
+
+  <script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+  </script>
+  <script type="module" src="profile.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="home.html">
+      <img src="logo scarred.png" alt="SCARRED">
+    </a>
+
+    <nav class="top-nav" aria-label="Main">
+      <a href="home.html">Home</a>
+      <a href="home.html#friends">Friends</a>
+      <a class="selected" href="profile.html">Profile</a>
+    </nav>
+
+    <button id="sign-out" class="sign-out" type="button">Sign out</button>
+  </header>
+
+  <div class="page">
+    <aside class="sidebar">
+      <div class="user-card">
+        <div class="avatar" id="avatar">?</div>
+        <div class="user-details">
+          <strong id="side-username">Loading…</strong>
+          <span>SCARRED member</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Site navigation">
+        <a href="home.html"><span>⌂</span> Home</a>
+        <a class="active" href="profile editor.html"><span>◉</span> Profile</a>
+        <a href="home.html#friends"><span>♧</span> Friends</a>
+        <a href="#settings"><span>⚙</span> Settings</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <h1>Profile</h1>
+
+      <section id="profile-editor" class="profile-editor">
+        <div class="section-title">
+          <h2>Customize your avatar</h2>
+          <span class="section-note">Your changes are saved to your profile</span>
+        </div>
+
+        <div class="editor-layout">
+          <div class="avatar-preview">
+            <model-viewer
+              id="avatar-model"
+              src="assets/avatar for scarred.glb"
+              alt="3D preview of your SCARRED avatar"
+              camera-controls
+              auto-rotate
+              shadow-intensity="1">
+            </model-viewer>
+          </div>
+
+          <form id="avatar-form" class="avatar-controls">
+            <label for="body-color">Body color</label>
+            <input id="body-color" type="color" value="#FF8B63">
+            <button type="submit">Save avatar</button>
+            <p id="avatar-status" aria-live="polite">Loading avatar…</p>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
